@@ -3,6 +3,7 @@
 namespace app\services;
 
 use app\repositories\UserRepositoryInterface;
+use yii\data\ActiveDataProvider;
 
 class UserService
 {
@@ -11,8 +12,14 @@ class UserService
     ) {
     }
 
-    public function getAll(): array
+    public function getAll(): ActiveDataProvider
     {
-        return $this->userRepository->findAll();
+        return new ActiveDataProvider([
+            'query' => $this->userRepository->getQuery(),
+            'pagination' => [
+                'defaultPageSize' => 20,
+                'pageSizeLimit' => [1, 100],
+            ]
+        ]);
     }
 }

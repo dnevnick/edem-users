@@ -5,7 +5,7 @@ namespace app\tests\Functional;
 use app\tests\Support\Fixtures\UserFixture;
 use app\tests\Support\FunctionalTester;
 
-class UsersApiCest
+class UserApiCest
 {
     public function _before(FunctionalTester $I): void
     {
@@ -42,5 +42,33 @@ class UsersApiCest
         $I->sendGet('/users');
 
         $I->dontSeeResponseContains('password_hash');
+    }
+
+    public function getPaginatedUsers(FunctionalTester $I): void
+    {
+        $I->wantTo('Get users list with paginated response');
+        $I->sendGet('/users?page=1&per-page=1');
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseIsJson();
+        $I->seeHttpHeader('X-Pagination-Total-Count', '2');
+        $I->seeHttpHeader('X-Pagination-Page-Count', '2');
+        $I->seeHttpHeader('X-Pagination-Current-Page', '1');
+        $I->seeHttpHeader('X-Pagination-Per-Page', '1');
+
+        $firstPage = json_decode($I->grabResponse(), true);
+        $I->assertCount(1, $firstPage);
+
+        $I->sendGet('/users?page=2&per-page=1');
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseIsJson();
+        $I->seeHttpHeader('X-Pagination-Current-Page', '2');
+        $I->seeHttpHeader('X-Pagination-Per-Page', '1');
+
+        $secondPage = json_decode($I->grabResponse(), true);
+        $I->assertCount(1, $secondPage);
+
+        $I->assertNotSame($firstPage[0], $secondPage[0]);
     }
 }

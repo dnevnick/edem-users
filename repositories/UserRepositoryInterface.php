@@ -2,7 +2,9 @@
 
 namespace app\repositories;
 
+use yii\db\ActiveQuery;
+
 interface UserRepositoryInterface
 {
-    public function findAll(): array;
+    public function getQuery(): ActiveQuery;
 }
