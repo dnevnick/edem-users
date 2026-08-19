@@ -2,9 +2,12 @@
 
 namespace app\repositories;
 
+use app\models\User;
 use yii\db\ActiveQuery;
 
 interface UserRepositoryInterface
 {
     public function getQuery(): ActiveQuery;
+
+    public function save(User $user);
 }

@@ -5,7 +5,7 @@ namespace app\tests\Functional;
 use app\tests\Support\Fixtures\UserFixture;
 use app\tests\Support\FunctionalTester;
 
-class UserApiCest
+class UserListApiCest
 {
     public function _before(FunctionalTester $I): void
     {
@@ -15,6 +15,7 @@ class UserApiCest
             ]
         ]);
     }
+
     public function getUsers(FunctionalTester $I): void
     {
         $I->wantTo('Get user list');
@@ -41,6 +42,7 @@ class UserApiCest
         $I->wantTo('Check that user passwords are not shown');
         $I->sendGet('/users');
 
+        $I->dontSeeResponseContains('password');
         $I->dontSeeResponseContains('password_hash');
     }
 

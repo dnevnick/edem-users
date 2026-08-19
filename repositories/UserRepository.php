@@ -12,4 +12,8 @@ class UserRepository implements UserRepositoryInterface
         return User::find();
     }
 
+    public function save(User $user): void
+    {
+        $user->save(false);
+    }
 }
