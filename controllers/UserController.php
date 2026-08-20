@@ -76,6 +76,7 @@ class UserController extends Controller
 
         $updateUserRequest = new UpdateUserRequest();
         $updateUserRequest->hasName = array_key_exists('name', $body);
+        $updateUserRequest->hasPassword = array_key_exists('password', $body);
 
         $updateUserRequest->load($body, '');
         $updateUserRequest->image = UploadedFile::getInstanceByName('image');

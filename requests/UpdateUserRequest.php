@@ -10,6 +10,7 @@ class UpdateUserRequest extends Model
     public bool $hasName = false;
     public mixed $name = null;
     public mixed $surname = null;
+    public bool $hasPassword = false;
     public mixed $password = null;
     public ?UploadedFile $image = null;
 
@@ -33,6 +34,12 @@ class UpdateUserRequest extends Model
                 ['name'],
                 'required',
                 'when' => fn () => $this->hasName,
+                'message' => 'Поле «{attribute}» обязательно для заполнения.',
+            ],
+            [
+                ['password'],
+                'required',
+                'when' => fn () => $this->hasPassword,
                 'message' => 'Поле «{attribute}» обязательно для заполнения.',
             ],
         ];

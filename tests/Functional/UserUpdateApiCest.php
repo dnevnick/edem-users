@@ -164,6 +164,37 @@ class UserUpdateApiCest
         ]);
     }
 
+    public function updateUserWithEmptyPasswordFails(FunctionalTester $I): void
+    {
+        $I->wantTo('Update a user with empty password fails');
+
+        $I->haveHttpHeader('Content-Type', 'application/json');
+
+        /** @var User $user */
+        $user = $I->grabRecord(User::class, [
+            'name' => 'Ostap',
+            'surname' => 'Bender',
+        ]);
+
+        $I->sendPatch(
+            '/users/' . $user->id,
+            $this->json([
+                'password' => '',
+            ]),
+        );
+
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'password' => [
+                    'Поле «Пароль» обязательно для заполнения.',
+                ],
+            ],
+        ]);
+    }
+
     public function updateNonExistingUserFails(FunctionalTester $I): void
     {
         $I->wantTo('Update non-existing user fails');
