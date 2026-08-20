@@ -22,4 +22,8 @@ class SiteController extends Controller
     {
         return $this->render('index');
     }
+    public function actionUsers(): string
+    {
+        return $this->render('users');
+    }
 }

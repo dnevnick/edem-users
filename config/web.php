@@ -58,6 +58,7 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'GET users' => 'site/users',
                 [
                     'class' => \yii\rest\UrlRule::class,
                     'controller' => 'user',
