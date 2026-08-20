@@ -1,16 +1,16 @@
 <?php
 
 return [
-    'ivan' => [
-        'name' => 'Ivan',
-        'surname' => 'Sidorov',
-        'password_hash' => 'hash1',
-        'image' => 'john.jpg',
+    'ostap' => [
+        'name' => 'Ostap',
+        'surname' => 'Bender',
+        'password_hash' => 'hash',
+        'image' => 'ostap.jpg',
     ],
-    'petr' => [
-        'name' => 'Petr',
+    'kisa' => [
+        'name' => 'Kisa',
         'surname' => null,
-        'password_hash' => 'hash2',
+        'password_hash' => 'hash',
         'image' => null,
     ],
 ];

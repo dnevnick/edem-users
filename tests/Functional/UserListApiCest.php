@@ -24,7 +24,7 @@ class UserListApiCest
         $I->seeResponseCodeIs(200);
         $I->seeResponseIsJson();
         $I->seeResponseContainsJson([
-            'name' => 'Petr',
+            'name' => 'Kisa',
             'surname' => null,
             'image' => null,
         ]);
