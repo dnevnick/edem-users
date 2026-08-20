@@ -3,6 +3,7 @@
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 $testDb = require __DIR__ . '/test_db.php';
+$dependencies = require __DIR__ . '/dependencies.php';
 
 $config = [
     'id' => 'basic-console',
@@ -13,6 +14,9 @@ $config = [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
         '@tests' => '@app/tests',
+    ],
+    'container' => [
+        'singletons' => $dependencies,
     ],
     'components' => [
         'cache' => [
