@@ -28,7 +28,7 @@ class UserViewApiCest
             'surname' => 'Bender',
         ]);
 
-        $I->sendGet('/users/' . $user->id);
+        $I->sendGet('/api/users/' . $user->id);
 
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
@@ -54,7 +54,7 @@ class UserViewApiCest
     {
         $I->wantTo('Get non-existing user fails');
 
-        $I->sendGet('/users/999999');
+        $I->sendGet('/api/users/999999');
 
         $I->seeResponseCodeIs(HttpCode::NOT_FOUND);
         $I->seeResponseIsJson();

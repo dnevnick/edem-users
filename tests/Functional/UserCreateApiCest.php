@@ -24,7 +24,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap',
             'surname' => 'Bender',
             'password' => 'TheIceHasBroken',
@@ -72,7 +72,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user without surname');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap',
             'password' => 'TheIceHasBroken',
         ]);
@@ -96,7 +96,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user without password must fails');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap'
         ]);
 
@@ -114,7 +114,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user with empty password must fails');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap',
             'password' => '',
         ]);
@@ -133,7 +133,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user without name must fails');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'password' => 'TheIceHasBroken'
         ]);
 
@@ -151,7 +151,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create a user with empty name must fails');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => '',
             'password' => 'TheIceHasBroken'
         ]);
@@ -170,7 +170,7 @@ class UserCreateApiCest
     {
         $I->wantTo('Create user with invalid name type fails');
 
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => ['Ostap'],
             'password' => 'TheIceHasBroken',
         ]);
@@ -189,7 +189,7 @@ class UserCreateApiCest
 
     public function createUserWithInvalidPasswordTypeFails(FunctionalTester $I): void
     {
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap',
             'password' => ['invalid'],
         ]);
@@ -208,7 +208,7 @@ class UserCreateApiCest
 
     public function createUserWithInvalidSurnameTypeFails(FunctionalTester $I): void
     {
-        $I->sendPost('/users', [
+        $I->sendPost('/api/users', [
             'name' => 'Ostap',
             'surname' => ['invalid'],
             'password' => 'TheIceHasBroken',
@@ -231,7 +231,7 @@ class UserCreateApiCest
         $I->wantTo('Create a user with image');
 
         $I->sendPost(
-            '/users',
+            '/api/users',
             [
                 'name' => 'Ostap',
                 'password' => 'TheIceHasBroken'
@@ -269,7 +269,7 @@ class UserCreateApiCest
         $I->wantTo('Create a user with incorrect image type');
 
         $I->sendPost(
-            '/users',
+            '/api/users',
             [
                 'name' => 'Ostap',
                 'password' => 'TheIceHasBroken'
@@ -296,7 +296,7 @@ class UserCreateApiCest
         $I->wantTo('Create a user with incorrect fake image');
 
         $I->sendPost(
-            '/users',
+            '/api/users',
             [
                 'name' => 'Ostap',
                 'password' => 'TheIceHasBroken'

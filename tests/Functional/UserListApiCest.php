@@ -20,7 +20,7 @@ class UserListApiCest
     public function getUsers(FunctionalTester $I): void
     {
         $I->wantTo('Get user list');
-        $I->sendGet('/users');
+        $I->sendGet('/api/users');
 
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
@@ -41,7 +41,7 @@ class UserListApiCest
     public function getUsersResponseDoesntContainPasswords(FunctionalTester $I): void
     {
         $I->wantTo('Check that user passwords are not shown');
-        $I->sendGet('/users');
+        $I->sendGet('/api/users');
 
         $I->dontSeeResponseContains('password');
         $I->dontSeeResponseContains('password_hash');
@@ -50,7 +50,7 @@ class UserListApiCest
     public function getPaginatedUsers(FunctionalTester $I): void
     {
         $I->wantTo('Get users list with paginated response');
-        $I->sendGet('/users?page=1&per-page=1');
+        $I->sendGet('/api/users?page=1&per-page=1');
 
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
@@ -62,7 +62,7 @@ class UserListApiCest
         $firstPage = json_decode($I->grabResponse(), true);
         $I->assertCount(1, $firstPage);
 
-        $I->sendGet('/users?page=2&per-page=1');
+        $I->sendGet('/api/users?page=2&per-page=1');
 
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();

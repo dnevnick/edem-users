@@ -61,6 +61,7 @@ $config = [
                 [
                     'class' => \yii\rest\UrlRule::class,
                     'controller' => 'user',
+                    'prefix' => 'api',
                 ],
             ],
         ],

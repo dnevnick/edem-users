@@ -45,7 +45,7 @@ class UserUpdateApiCest
         ]);
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'name' => 'Ella',
                 'surname' => 'Ludoedka',
@@ -82,7 +82,7 @@ class UserUpdateApiCest
         $oldPasswordHash = $user->password_hash;
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'name' => 'Ella',
             ]),
@@ -114,7 +114,7 @@ class UserUpdateApiCest
         ]);
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'surname' => null,
             ]),
@@ -146,7 +146,7 @@ class UserUpdateApiCest
         ]);
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'name' => '',
             ]),
@@ -177,7 +177,7 @@ class UserUpdateApiCest
         ]);
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'password' => '',
             ]),
@@ -202,7 +202,7 @@ class UserUpdateApiCest
         $I->haveHttpHeader('Content-Type', 'application/json');
 
         $I->sendPatch(
-            '/users/999999',
+            '/api/users/999999',
             $this->json([
                 'name' => 'Ella',
             ]),
@@ -226,7 +226,7 @@ class UserUpdateApiCest
         $oldHash = $user->password_hash;
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             $this->json([
                 'password' => 'NewStrongPassword',
             ]),
@@ -259,7 +259,7 @@ class UserUpdateApiCest
             'surname' => 'Bender',
         ]);
 
-        $oldImagePath = '/uploads/users/old-ostap.jpg';
+        $oldImagePath = '/uploads/api/users/old-ostap.jpg';
         $oldImageFullPath = Yii::getAlias('@webroot') . $oldImagePath;
 
         if (!is_dir(dirname($oldImageFullPath))) {
@@ -277,7 +277,7 @@ class UserUpdateApiCest
         $I->assertFileExists($oldImageFullPath);
 
         $I->sendPatch(
-            '/users/' . $user->id,
+            '/api/users/' . $user->id,
             [],
             [
                 'image' => codecept_data_dir('images/user.jpg'),

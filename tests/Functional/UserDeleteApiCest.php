@@ -29,7 +29,7 @@ class UserDeleteApiCest
             'surname' => 'Bender',
         ]);
 
-        $I->sendDelete('/users/' . $user->id);
+        $I->sendDelete('/api/users/' . $user->id);
 
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
         $I->seeResponseEquals('');
@@ -43,7 +43,7 @@ class UserDeleteApiCest
     {
         $I->wantTo('Delete non-existing user fails');
 
-        $I->sendDelete('/users/999999');
+        $I->sendDelete('/api/users/999999');
 
         $I->seeResponseCodeIs(HttpCode::NOT_FOUND);
         $I->seeResponseIsJson();
@@ -63,7 +63,7 @@ class UserDeleteApiCest
             'surname' => 'Bender',
         ]);
 
-        $imagePath = '/uploads/users/delete-test.jpg';
+        $imagePath = '/uploads/api/users/delete-test.jpg';
         $imageFullPath = Yii::getAlias('@webroot') . $imagePath;
 
         if (!is_dir(dirname($imageFullPath))) {
@@ -80,7 +80,7 @@ class UserDeleteApiCest
 
         $I->assertFileExists($imageFullPath);
 
-        $I->sendDelete('/users/' . $user->id);
+        $I->sendDelete('/api/users/' . $user->id);
 
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
 
