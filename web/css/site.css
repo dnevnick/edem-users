@@ -64,4 +64,20 @@ main {
     text-align: center;
     color: var(--bs-danger);
 }
+.user-form-page {
+    max-width: 720px;
+    padding: 32px 0;
+}
+
+.user-form-page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.user-form {
+    max-width: 560px;
+}
 

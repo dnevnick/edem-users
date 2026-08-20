@@ -41,3 +41,8 @@ tests/_support/_generated
 # uploads folder
 /uploads/*
 !/uploads/.gitkeep
+/web/uploads/*
+!/web/uploads/.gitkeep
+!/web/uploads/users/
+/web/uploads/users/*
+!/web/uploads/users/.gitkeep

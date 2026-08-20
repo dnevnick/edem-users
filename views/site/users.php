@@ -16,13 +16,9 @@ $this->title = 'Пользователи';
     <div class="users-page__header">
         <h1 class="users-page__title">Пользователи</h1>
 
-        <button
-            type="button"
-            class="btn btn-primary"
-            id="create-user-button"
-        >
+        <a href="/users/create" class="btn btn-primary">
             Добавить пользователя
-        </button>
+        </a>
     </div>
 
     <div id="users-loading" class="users-loading">
@@ -83,13 +79,13 @@ $this->title = 'Пользователи';
 
         <td>
             <div class="users-table__actions">
-                <button
-                    type="button"
+                <a
+                    href="#"
                     class="btn btn-sm btn-outline-primary"
                     data-action="edit"
                 >
                     Редактировать
-                </button>
+                </a>
 
                 <button
                     type="button"

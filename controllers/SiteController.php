@@ -26,4 +26,17 @@ class SiteController extends Controller
     {
         return $this->render('users');
     }
+    public function actionCreateUser(): string
+    {
+        return $this->render('user-form', [
+            'userId' => null,
+        ]);
+    }
+
+    public function actionEditUser(int $id): string
+    {
+        return $this->render('user-form', [
+            'userId' => $id,
+        ]);
+    }
 }

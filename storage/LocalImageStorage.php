@@ -12,7 +12,19 @@ class LocalImageStorage implements ImageStorageInterface
     {
         $directory = Yii::getAlias('@webroot/uploads/users');
         if (!is_dir($directory)) {
-            mkdir($directory, 0775, true);
+            if (!@mkdir($directory, 0775, true) && !is_dir($directory)) {
+                throw new RuntimeException(sprintf(
+                    'Не удалось создать каталог для изображений: %s',
+                    $directory,
+                ));
+            }
+        }
+
+        if (!is_writable($directory)) {
+            throw new RuntimeException(sprintf(
+                'Каталог для изображений недоступен для записи: %s',
+                $directory,
+            ));
         }
 
         $fileName = bin2hex(random_bytes(16)) . '.' . $uploadedImageDto->extension;

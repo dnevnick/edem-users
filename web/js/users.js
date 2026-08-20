@@ -19,6 +19,7 @@ function createUserRow(user) {
   const editButton = row.querySelector('[data-action="edit"]');
   const deleteButton = row.querySelector('[data-action="delete"]');
 
+  editButton.href = `/users/${user.id}/edit`;
   editButton.dataset.userId = user.id;
   deleteButton.dataset.userId = user.id;
 
