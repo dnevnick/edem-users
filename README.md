@@ -54,11 +54,3 @@ vendor/bin/codecept run
 composer cs
 composer static
 ```
-
-## Права на загрузку изображений
-
-При Apache каталог `web/uploads/users` должен быть доступен для записи пользователю, от которого работает PHP (обычно `www-data`):
-
-``` Bash
-sudo install -d -o www-data -g www-data -m 0775 web/uploads/users
-```
