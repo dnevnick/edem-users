@@ -5,9 +5,16 @@ parameters:
         - assets
         - commands
         - controllers
+        - dto
         - mail
         - models
-        - widgets
+        - repositories
+        - requests
+        - responses
+        - services
+        - storage
+        - components
+        - migrations
         - tests/Acceptance
         - tests/Functional
         - tests/Unit

@@ -9,16 +9,16 @@ use Yii;
 
 class UserCreateApiCest
 {
-    private array $uploadedFiles = [];
+    private array $_uploadedFiles = [];
 
     public function _after(): void
     {
-        foreach ($this->uploadedFiles as $file) {
+        foreach ($this->_uploadedFiles as $file) {
             if (is_file($file)) {
                 unlink($file);
             }
         }
-        $this->uploadedFiles = [];
+        $this->_uploadedFiles = [];
     }
     public function createUser(FunctionalTester $I): void
     {
@@ -243,7 +243,7 @@ class UserCreateApiCest
         $filePath = Yii::getAlias('@webroot') . $response['image'];
         $I->assertFileExists($filePath);
 
-        $this->uploadedFiles[] = $filePath;
+        $this->_uploadedFiles[] = $filePath;
     }
 
     public function createUserWithIncorrectImageTypeFails(FunctionalTester $I): void
