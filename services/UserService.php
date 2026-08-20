@@ -3,6 +3,8 @@
 namespace app\services;
 
 use app\dto\CreateUserDto;
+use app\dto\UpdateUserDto;
+use app\exceptions\UserNotFoundException;
 use app\models\User;
 use app\repositories\UserRepositoryInterface;
 use app\storage\ImageStorageInterface;
@@ -49,6 +51,48 @@ class UserService
         } catch (\Throwable $exception) {
             if ($imagePath !== null) {
                 $this->imageStorage->delete($imagePath);
+            }
+            throw $exception;
+        }
+    }
+
+    public function update(UpdateUserDto $dto): User
+    {
+        $user = $this->userRepository->findById($dto->id);
+
+        if ($user === null) {
+            throw new UserNotFoundException('Пользователь не найден.');
+        }
+
+        if ($dto->hasName && $dto->name !== null) {
+            $user->name = $dto->name;
+        }
+
+        if ($dto->hasSurname) {
+            $user->surname = $dto->surname;
+        }
+
+        if ($dto->hasPassword && $dto->password !== null) {
+            $user->password_hash = $this->security->generatePasswordHash($dto->password);
+        }
+
+        $newImagePath = null;
+        $oldImagePath = $user->image;
+        try {
+            if ($dto->image !== null) {
+                $newImagePath = $this->imageStorage->save($dto->image);
+                $user->image = $newImagePath;
+            }
+            $this->userRepository->save($user);
+
+            if ($newImagePath !== null && $oldImagePath !== null) {
+                $this->imageStorage->delete($oldImagePath);
+            }
+
+            return $user;
+        } catch (\Throwable $exception) {
+            if ($newImagePath !== null) {
+                $this->imageStorage->delete($newImagePath);
             }
             throw $exception;
         }

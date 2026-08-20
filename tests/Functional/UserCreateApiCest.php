@@ -2,9 +2,9 @@
 
 namespace app\tests\Functional;
 
-use app\components\HttpStatus;
 use app\models\User;
 use app\tests\Support\FunctionalTester;
+use Codeception\Util\HttpCode;
 use Yii;
 
 class UserCreateApiCest
@@ -30,7 +30,7 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken',
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::CREATED);
+        $I->seeResponseCodeIs(HttpCode::CREATED);
         $I->seeResponseIsJson();
         $I->seeResponseContainsJson([
             'name' => 'Ostap',
@@ -77,7 +77,7 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken',
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::CREATED);
+        $I->seeResponseCodeIs(HttpCode::CREATED);
         $I->seeResponseIsJson();
 
         $I->seeResponseContainsJson([
@@ -100,7 +100,7 @@ class UserCreateApiCest
             'name' => 'Ostap'
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseContainsJson([
             'errors' => [
                 'password' => [
@@ -119,7 +119,7 @@ class UserCreateApiCest
             'password' => '',
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseContainsJson([
             'errors' => [
                 'password' => [
@@ -137,7 +137,7 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken'
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseContainsJson([
             'errors' => [
                 'name' => [
@@ -156,7 +156,7 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken'
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseContainsJson([
             'errors' => [
                 'name' => [
@@ -175,7 +175,7 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken',
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseIsJson();
 
         $I->seeResponseContainsJson([
@@ -194,7 +194,16 @@ class UserCreateApiCest
             'password' => ['invalid'],
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'password' => [
+                    'Поле «Пароль» должно быть строкой.',
+                ],
+            ],
+        ]);
     }
 
     public function createUserWithInvalidSurnameTypeFails(FunctionalTester $I): void
@@ -205,7 +214,16 @@ class UserCreateApiCest
             'password' => 'TheIceHasBroken',
         ]);
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'surname' => [
+                    'Поле «Фамилия» должно быть строкой.',
+                ],
+            ],
+        ]);
     }
 
     public function createUserWithImage(FunctionalTester $I): void
@@ -223,7 +241,7 @@ class UserCreateApiCest
             ]
         );
 
-        $I->seeResponseCodeIs(HttpStatus::CREATED);
+        $I->seeResponseCodeIs(HttpCode::CREATED);
         $I->seeResponseIsJson();
 
         $I->seeResponseMatchesJsonType([
@@ -261,7 +279,7 @@ class UserCreateApiCest
             ]
         );
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseIsJson();
 
         $I->seeResponseContainsJson([
@@ -288,7 +306,7 @@ class UserCreateApiCest
             ]
         );
 
-        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
         $I->seeResponseIsJson();
 
         $I->seeResponseContainsJson([

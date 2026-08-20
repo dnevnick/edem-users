@@ -4,6 +4,7 @@ namespace app\tests\Functional;
 
 use app\tests\Support\Fixtures\UserFixture;
 use app\tests\Support\FunctionalTester;
+use Codeception\Util\HttpCode;
 
 class UserListApiCest
 {
@@ -21,7 +22,7 @@ class UserListApiCest
         $I->wantTo('Get user list');
         $I->sendGet('/users');
 
-        $I->seeResponseCodeIs(200);
+        $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
         $I->seeResponseContainsJson([
             'name' => 'Kisa',
@@ -51,7 +52,7 @@ class UserListApiCest
         $I->wantTo('Get users list with paginated response');
         $I->sendGet('/users?page=1&per-page=1');
 
-        $I->seeResponseCodeIs(200);
+        $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
         $I->seeHttpHeader('X-Pagination-Total-Count', '2');
         $I->seeHttpHeader('X-Pagination-Page-Count', '2');
@@ -63,7 +64,7 @@ class UserListApiCest
 
         $I->sendGet('/users?page=2&per-page=1');
 
-        $I->seeResponseCodeIs(200);
+        $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
         $I->seeHttpHeader('X-Pagination-Current-Page', '2');
         $I->seeHttpHeader('X-Pagination-Per-Page', '1');
@@ -71,6 +72,6 @@ class UserListApiCest
         $secondPage = json_decode($I->grabResponse(), true);
         $I->assertCount(1, $secondPage);
 
-        $I->assertNotSame($firstPage[0], $secondPage[0]);
+        $I->assertNotSame($firstPage[0]['id'], $secondPage[0]['id']);
     }
 }

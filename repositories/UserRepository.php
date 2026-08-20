@@ -14,6 +14,11 @@ class UserRepository implements UserRepositoryInterface
         return User::find()->orderBy(['id' => SORT_DESC]);
     }
 
+    public function findById(int $id): ?User
+    {
+        return User::findOne($id);
+    }
+
     /**
      * @throws Exception
      */

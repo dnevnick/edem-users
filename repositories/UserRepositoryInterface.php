@@ -9,5 +9,7 @@ interface UserRepositoryInterface
 {
     public function getQuery(): ActiveQuery;
 
-    public function save(User $user);
+    public function findById(int $id): ?User;
+
+    public function save(User $user): void;
 }
