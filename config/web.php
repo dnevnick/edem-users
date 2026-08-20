@@ -26,8 +26,7 @@ $config = [
     ],
     'components' => [
         'request' => [
-            // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-            'cookieValidationKey' => '_tEDaCTqyWI4za5XTq5_vuZTcxFat8HC',
+            'cookieValidationKey' => $_ENV['COOKIE_VALIDATION_KEY'] ?? 'dev-only-cookie-validation-key',
             'parsers' => [
                 'application/json' => \yii\web\JsonParser::class,
             ],
