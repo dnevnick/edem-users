@@ -5,6 +5,7 @@ namespace app\services;
 use app\dto\CreateUserDto;
 use app\models\User;
 use app\repositories\UserRepositoryInterface;
+use app\storage\ImageStorageInterface;
 use yii\base\Security;
 use yii\data\ActiveDataProvider;
 
@@ -12,6 +13,7 @@ class UserService
 {
     public function __construct(
         private readonly UserRepositoryInterface $userRepository,
+        private readonly ImageStorageInterface $imageStorage,
         private readonly Security $security
     ) {
     }
@@ -35,8 +37,20 @@ class UserService
         $user->surname = $dto->surname;
         $user->password_hash = $this->security->generatePasswordHash($dto->password);
 
-        $this->userRepository->save($user);
+        $imagePath = null;
+        try {
+            if ($dto->image) {
+                $imagePath = $this->imageStorage->save($dto->image);
+                $user->image = $imagePath;
+            }
+            $this->userRepository->save($user);
 
-        return $user;
+            return $user;
+        } catch (\Throwable $exception) {
+            if ($imagePath !== null) {
+                $this->imageStorage->delete($imagePath);
+            }
+            throw $exception;
+        }
     }
 }

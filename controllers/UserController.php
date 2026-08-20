@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\components\HttpStatus;
 use app\dto\CreateUserDto;
+use app\dto\UploadedImageDto;
 use app\models\User;
 use app\requests\CreateUserRequest;
 use app\responses\ValidationErrorResponse;
@@ -11,6 +12,7 @@ use app\services\UserService;
 use yii\base\Module;
 use yii\data\ActiveDataProvider;
 use yii\rest\Controller;
+use yii\web\UploadedFile;
 
 class UserController extends Controller
 {
@@ -31,6 +33,7 @@ class UserController extends Controller
     {
         $createUserRequest = new CreateUserRequest();
         $createUserRequest->load($this->request->bodyParams, '');
+        $createUserRequest->image = UploadedFile::getInstanceByName('image');
 
         if (!$createUserRequest->validate()) {
             $this->response->statusCode = HttpStatus::UNPROCESSABLE_ENTITY;
@@ -38,10 +41,19 @@ class UserController extends Controller
             return ValidationErrorResponse::fromModel($createUserRequest);
         }
 
+        $createUserRequestImage = $createUserRequest->image;
+        $imageDto = $createUserRequestImage ?
+            new UploadedImageDto(
+                tempPath : $createUserRequestImage->tempName,
+                originalName : $createUserRequestImage->name,
+                extension : $createUserRequestImage->extension
+            ) : null;
+
         $dto = new CreateUserDto(
-            $createUserRequest->name,
-            $createUserRequest->surname,
-            $createUserRequest->password,
+            name: $createUserRequest->name,
+            surname: $createUserRequest->surname,
+            password: $createUserRequest->password,
+            image: $imageDto,
         );
 
         $this->response->statusCode = HttpStatus::CREATED;

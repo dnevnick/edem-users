@@ -9,6 +9,17 @@ use Yii;
 
 class UserCreateApiCest
 {
+    private array $uploadedFiles = [];
+
+    public function _after(): void
+    {
+        foreach ($this->uploadedFiles as $file) {
+            if (is_file($file)) {
+                unlink($file);
+            }
+        }
+        $this->uploadedFiles = [];
+    }
     public function createUser(FunctionalTester $I): void
     {
         $I->wantTo('Create a user');
@@ -150,6 +161,98 @@ class UserCreateApiCest
             'errors' => [
                 'name' => [
                     'Поле «Имя» обязательно для заполнения.',
+                ],
+            ],
+        ]);
+    }
+
+    public function createUserWithImage(FunctionalTester $I): void
+    {
+        $I->wantTo('Create a user with image');
+
+        $I->sendPost(
+            '/users',
+            [
+                'name' => 'Ostap',
+                'password' => 'TheIceHasBroken'
+            ],
+            [
+                'image' => codecept_data_dir('images/user.jpg'),
+            ]
+        );
+
+        $I->seeResponseCodeIs(HttpStatus::CREATED);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseMatchesJsonType([
+            'id' => 'integer',
+            'name' => 'string',
+            'image' => 'string',
+        ]);
+
+        $response = json_decode($I->grabResponse(), true);
+        $I->assertNotEmpty($response['image']);
+
+        /** @var User $user */
+        $user = $I->grabRecord(User::class, ['name' => 'Ostap']);
+
+        $I->assertSame($response['image'], $user->image);
+
+        $filePath = Yii::getAlias('@webroot') . $response['image'];
+        $I->assertFileExists($filePath);
+
+        $this->uploadedFiles[] = $filePath;
+    }
+
+    public function createUserWithIncorrectImageTypeFails(FunctionalTester $I): void
+    {
+        $I->wantTo('Create a user with incorrect image type');
+
+        $I->sendPost(
+            '/users',
+            [
+                'name' => 'Ostap',
+                'password' => 'TheIceHasBroken'
+            ],
+            [
+                'image' => codecept_data_dir('not_image.txt'),
+            ]
+        );
+
+        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'image' => [
+                    'Поле «Изображение» должно содержать изображение формата JPG, JPEG или PNG.',
+                ],
+            ],
+        ]);
+    }
+
+    public function createUserWithIncorrectImageFails(FunctionalTester $I): void
+    {
+        $I->wantTo('Create a user with incorrect fake image');
+
+        $I->sendPost(
+            '/users',
+            [
+                'name' => 'Ostap',
+                'password' => 'TheIceHasBroken'
+            ],
+            [
+                'image' => codecept_data_dir('images/fake.jpg'),
+            ]
+        );
+
+        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'image' => [
+                    'Поле «Изображение» должно содержать изображение формата JPG, JPEG или PNG.',
                 ],
             ],
         ]);

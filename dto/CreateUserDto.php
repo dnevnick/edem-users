@@ -8,6 +8,7 @@ readonly class CreateUserDto
         public string  $name,
         public ?string $surname,
         public string  $password,
+        public ?UploadedImageDto $image = null,
     ) {
     }
 }
