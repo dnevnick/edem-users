@@ -31,6 +31,17 @@ class UserService
         ]);
     }
 
+    public function getById(int $id): User
+    {
+        $user = $this->userRepository->findById($id);
+
+        if ($user === null) {
+            throw new UserNotFoundException('Пользователь не найден.');
+        }
+
+        return $user;
+    }
+
     public function create(CreateUserDto $dto): User
     {
         $user = new User();

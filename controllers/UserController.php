@@ -34,6 +34,17 @@ class UserController extends Controller
         return $this->userService->getAll();
     }
 
+    public function actionView(int $id): User|array
+    {
+        try {
+            return $this->userService->getById($id);
+        } catch (UserNotFoundException $exception) {
+            $this->response->statusCode = HttpStatus::NOT_FOUND;
+
+            return ErrorResponse::fromMessage($exception->getMessage());
+        }
+    }
+
     public function actionCreate(): User|array
     {
         $createUserRequest = new CreateUserRequest();
