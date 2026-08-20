@@ -24,8 +24,15 @@ class UserRepository implements UserRepositoryInterface
      */
     public function save(User $user): void
     {
-        if (!$user->save(false)) {
+        if ($user->save(false) === false) {
             throw new RuntimeException('Не удалось сохранить пользователя.');
+        }
+    }
+
+    public function delete(User $user): void
+    {
+        if ($user->delete() === false) {
+            throw new RuntimeException('Не удалось удалить пользователя.');
         }
     }
 }

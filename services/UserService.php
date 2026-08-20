@@ -97,4 +97,21 @@ class UserService
             throw $exception;
         }
     }
+
+    public function delete(int $id): void
+    {
+        $user = $this->userRepository->findById($id);
+
+        if ($user === null) {
+            throw new UserNotFoundException('Пользователь не найден.');
+        }
+
+        $imagePath = $user->image;
+
+        $this->userRepository->delete($user);
+
+        if ($imagePath !== null) {
+            $this->imageStorage->delete($imagePath);
+        }
+    }
 }

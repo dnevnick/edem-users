@@ -10,6 +10,7 @@ use app\exceptions\UserNotFoundException;
 use app\models\User;
 use app\requests\CreateUserRequest;
 use app\requests\UpdateUserRequest;
+use app\responses\ErrorResponse;
 use app\responses\ValidationErrorResponse;
 use app\services\UserService;
 use yii\base\Module;
@@ -91,10 +92,23 @@ class UserController extends Controller
         } catch (UserNotFoundException $exception) {
             $this->response->statusCode = HttpStatus::NOT_FOUND;
 
-            return [
-                'error' => $exception->getMessage(),
-            ];
+            return ErrorResponse::fromMessage($exception->getMessage());
         }
+    }
+
+    public function actionDelete(int $id): ?array
+    {
+        try {
+            $this->userService->delete($id);
+        } catch (UserNotFoundException $exception) {
+            $this->response->statusCode = HttpStatus::NOT_FOUND;
+
+            return ErrorResponse::fromMessage($exception->getMessage());
+        }
+
+        $this->response->statusCode = HttpStatus::NO_CONTENT;
+
+        return null;
     }
 
     private function createUploadedImageDto(?UploadedFile $image): ?UploadedImageDto
