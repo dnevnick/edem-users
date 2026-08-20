@@ -7,9 +7,9 @@ use yii\web\UploadedFile;
 
 class CreateUserRequest extends Model
 {
-    public ?string $name = null;
-    public ?string $surname = null;
-    public ?string $password = null;
+    public mixed $name = null;
+    public mixed $surname = null;
+    public mixed $password = null;
     public ?UploadedFile $image = null;
 
 

@@ -166,6 +166,48 @@ class UserCreateApiCest
         ]);
     }
 
+    public function createUserWithInvalidNameTypeFails(FunctionalTester $I): void
+    {
+        $I->wantTo('Create user with invalid name type fails');
+
+        $I->sendPost('/users', [
+            'name' => ['Ostap'],
+            'password' => 'TheIceHasBroken',
+        ]);
+
+        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+        $I->seeResponseIsJson();
+
+        $I->seeResponseContainsJson([
+            'errors' => [
+                'name' => [
+                    'Поле «Имя» должно быть строкой.',
+                ],
+            ],
+        ]);
+    }
+
+    public function createUserWithInvalidPasswordTypeFails(FunctionalTester $I): void
+    {
+        $I->sendPost('/users', [
+            'name' => 'Ostap',
+            'password' => ['invalid'],
+        ]);
+
+        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+    }
+
+    public function createUserWithInvalidSurnameTypeFails(FunctionalTester $I): void
+    {
+        $I->sendPost('/users', [
+            'name' => 'Ostap',
+            'surname' => ['invalid'],
+            'password' => 'TheIceHasBroken',
+        ]);
+
+        $I->seeResponseCodeIs(HttpStatus::UNPROCESSABLE_ENTITY);
+    }
+
     public function createUserWithImage(FunctionalTester $I): void
     {
         $I->wantTo('Create a user with image');
