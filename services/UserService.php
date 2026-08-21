@@ -25,7 +25,7 @@ class UserService
         return new ActiveDataProvider([
             'query' => $this->userRepository->getQuery(),
             'pagination' => [
-                'defaultPageSize' => 20,
+                'defaultPageSize' => 10,
                 'pageSizeLimit' => [1, 100],
             ]
         ]);

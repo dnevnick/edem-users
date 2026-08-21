@@ -5,8 +5,10 @@ declare(strict_types=1);
 /** @var yii\web\View $this */
 
 $this->registerJsFile(
-    '@web/js/users.js',
-    ['depends' => [\yii\web\YiiAsset::class]],
+    '@web/js/users/index.js',
+    [
+        'type' => 'module',
+    ],
 );
 
 $this->title = 'Пользователи';
@@ -49,6 +51,13 @@ $this->title = 'Пользователи';
 
             <tbody id="users-table-body"></tbody>
         </table>
+        <nav
+            id="users-pagination"
+            class="mt-3 d-none"
+            aria-label="Пагинация пользователей"
+        >
+            <ul class="pagination justify-content-center mb-0"></ul>
+        </nav>
     </div>
 </div>
 
