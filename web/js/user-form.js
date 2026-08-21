@@ -50,8 +50,12 @@ async function submitForm() {
 
   const formData = new FormData(form);
 
-  if (userId && !formData.get('password')) {
-    formData.delete('password');
+  if (userId) {
+    formData.set('_method', 'PATCH');
+
+    if (!formData.get('password')) {
+      formData.delete('password');
+    }
   }
 
   const url = userId
@@ -62,12 +66,6 @@ async function submitForm() {
     method: 'POST',
     body: formData,
   };
-
-  if (userId) {
-    options.headers = {
-      'X-Http-Method-Override': 'PATCH',
-    };
-  }
 
   const response = await fetch(url, options);
 

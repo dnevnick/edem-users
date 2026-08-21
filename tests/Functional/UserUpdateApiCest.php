@@ -68,6 +68,49 @@ class UserUpdateApiCest
         ]);
     }
 
+    public function updateUserViaMultipartForm(FunctionalTester $I): void
+    {
+        $I->wantTo('Update a user via the multipart web form');
+
+        /** @var User $user */
+        $user = $I->grabRecord(User::class, [
+            'name' => 'Ostap',
+            'surname' => 'Bender',
+        ]);
+
+        $I->sendPost(
+            '/api/users/' . $user->id,
+            [
+                '_method' => 'PATCH',
+                'name' => 'Ella',
+                'surname' => 'Ludoedka',
+            ],
+            [
+                'image' => codecept_data_dir('images/user.jpg'),
+            ],
+        );
+
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseIsJson();
+        $I->seeResponseContainsJson([
+            'id' => $user->id,
+            'name' => 'Ella',
+            'surname' => 'Ludoedka',
+        ]);
+
+        /** @var User $updatedUser */
+        $updatedUser = $I->grabRecord(User::class, [
+            'id' => $user->id,
+            'name' => 'Ella',
+            'surname' => 'Ludoedka',
+        ]);
+
+        $I->assertNotNull($updatedUser->image);
+        $I->assertFileExists(Yii::getAlias('@webroot') . $updatedUser->image);
+
+        $this->_uploadedFiles[] = Yii::getAlias('@webroot') . $updatedUser->image;
+    }
+
     public function updateOnlyNameDoesNotChangeOtherFields(FunctionalTester $I): void
     {
         $I->wantTo('Update only user name');
