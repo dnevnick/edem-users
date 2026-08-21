@@ -8,8 +8,23 @@ async function loadUsers() {
   return response.json();
 }
 
+async function deleteUser(id) {
+  const response = await fetch(`/api/users/${id}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+}
+
 function createUserRow(user) {
   const template = document.getElementById('user-row-template');
+
+  if (!template) {
+    throw new Error('User row template not found');
+  }
+
   const row = template.content.firstElementChild.cloneNode(true);
 
   row.querySelector('[data-field="id"]').textContent = user.id;
@@ -20,7 +35,6 @@ function createUserRow(user) {
   const deleteButton = row.querySelector('[data-action="delete"]');
 
   editButton.href = `/users/${user.id}/edit`;
-  editButton.dataset.userId = user.id;
   deleteButton.dataset.userId = user.id;
 
   if (user.image) {
@@ -28,7 +42,9 @@ function createUserRow(user) {
     const placeholder = row.querySelector('[data-field="image-placeholder"]');
 
     image.src = user.image;
+    image.alt = user.name;
     image.classList.remove('d-none');
+
     placeholder.classList.add('d-none');
   }
 
@@ -39,6 +55,10 @@ function renderUsers(users) {
   const body = document.getElementById('users-table-body');
   const table = document.getElementById('users-table-wrapper');
   const empty = document.getElementById('users-empty');
+
+  if (!body || !table || !empty) {
+    return;
+  }
 
   body.replaceChildren();
 
@@ -57,19 +77,93 @@ function renderUsers(users) {
   table.classList.remove('d-none');
 }
 
-async function init() {
-  const loading = document.getElementById('users-loading');
+function showLoadError() {
   const error = document.getElementById('users-error');
 
-  try {
-    const users = await loadUsers();
+  if (!error) {
+    return;
+  }
 
-    renderUsers(users);
-  } catch (exception) {
-    console.error(exception);
-    error.classList.remove('d-none');
+  error.classList.remove('d-none');
+}
+
+function hideLoadError() {
+  const error = document.getElementById('users-error');
+
+  if (!error) {
+    return;
+  }
+
+  error.classList.add('d-none');
+}
+
+async function refreshUsers() {
+  hideLoadError();
+
+  const users = await loadUsers();
+
+  renderUsers(users);
+}
+
+async function handleDelete(button) {
+  const userId = button.dataset.userId;
+
+  if (!userId) {
+    return;
+  }
+
+  const confirmed = window.confirm(
+    'Вы уверены, что хотите удалить пользователя?',
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    button.disabled = true;
+
+    await deleteUser(userId);
+    await refreshUsers();
+  } catch (error) {
+    console.error('Не удалось удалить пользователя:', error);
+    button.disabled = false;
+
+    showLoadError();
+  }
+}
+
+function initDeleteHandler() {
+  const tableBody = document.getElementById('users-table-body');
+
+  if (!tableBody) {
+    return;
+  }
+
+  tableBody.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-action="delete"]');
+
+    if (!button) {
+      return;
+    }
+
+    await handleDelete(button);
+  });
+}
+
+async function init() {
+  const loading = document.getElementById('users-loading');
+
+  initDeleteHandler();
+
+  try {
+    await refreshUsers();
+  } catch (error) {
+    console.error('Не удалось загрузить пользователей:', error);
+
+    showLoadError();
   } finally {
-    loading.classList.add('d-none');
+    loading?.classList.add('d-none');
   }
 }
 
